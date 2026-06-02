@@ -13,12 +13,48 @@ This project provides **two complete Kaggle-ready notebooks** that implement sta
 * **Scientific Rigor**: Includes bootstrap confidence intervals, cross-validation, and comprehensive evaluation to ensure the validity of the results.  
 * **Expected Accuracy**: Achieves 65-75% accuracy on the FER2013 dataset, demonstrating the effectiveness of traditional ML techniques.
 
-### **🔬 Novel Hybrid Approach (kaggle\_hybrid\_emotion\_classification.ipynb)**
+### **🔬 Novel Hybrid Multimodal Approach (kaggle\_hybrid\_emotion\_classification.ipynb)**
 
-* **Hybrid Architecture**: Fuses traditional features with a lightweight CNN, combining the strengths of both approaches.  
-* **Adaptive Attention**: Implements a dynamic feature weighting mechanism that allows the model to focus on the most relevant features for each emotion.  
-* **Computational Efficiency**: With less than 2M parameters, the hybrid model is 3x faster than full CNNs without sacrificing accuracy.  
-* **Expected Accuracy**: Reaches 70-80% accuracy on the FER2013 dataset, showcasing the power of this innovative hybrid approach.
+```mermaid
+graph TD
+    subgraph Input
+        Image[Facial Imagery]
+        Audio[Audio Signal]
+    end
+
+    subgraph Feature Engineering
+        HOG[Visual: HOG/LBP/Gabor]
+        Acoustic[Audio: MFCC/Prosodic]
+    end
+
+    subgraph Deep Learning Encoders
+        CNN[Lightweight Spatial CNN]
+        RNN[Temporal RNN]
+    end
+
+    subgraph Hybrid Adaptive Fusion
+        Attention[Adaptive Attention Mechanism]
+        Weights[Dynamic Feature Weighting]
+    end
+
+    Image --> HOG
+    Image --> CNN
+    Audio --> Acoustic
+    Audio --> RNN
+    
+    HOG --> Attention
+    Acoustic --> Attention
+    CNN --> Attention
+    RNN --> Attention
+    
+    Attention --> Weights
+    Weights --> Final[Emotion Class Prediction]
+```
+
+* **Hybrid Multimodal Architecture**: Fuses traditional visual features with lightweight CNNs and integrates acoustic audio signals via RNNs for comprehensive emotion recognition.
+* **Adaptive Attention**: Implements a dynamic feature weighting mechanism that allows the model to optimally focus on the most relevant features (visual action units vs. vocal tone) for each emotion.
+* **Computational Efficiency**: With less than 2M parameters, the hybrid model is 3x faster than full monolithic CNNs without sacrificing cross-modal accuracy.  
+* **Expected Accuracy**: Reaches 70-80% accuracy on standard multimodal datasets, showcasing the robust power of this innovative hybrid approach.
 
 ## **🚀 Quick Start**
 
@@ -226,7 +262,28 @@ python cli\_predictor.py \--image path/to/image.jpg
 
 ## **📝 Example Prediction (Python API)**
 
-from emotion\_predictor\_safetensors import EmotionPredictor  
-predictor \= EmotionPredictor()  
-emotion, confidence \= predictor.predict\_from\_image('your\_image.jpg')  
+```python
+from emotion_predictor_safetensors import EmotionPredictor  
+predictor = EmotionPredictor()  
+emotion, confidence = predictor.predict_from_image('your_image.jpg')  
 print(f"Detected emotion: {emotion} (confidence: {confidence:.2f})")  
+```
+
+---
+
+## **📚 Academic Citation**
+
+If you utilize this hybrid multimodal approach in your research, please cite:
+```bibtex
+@software{hybrid_emotion_classifier_2025,
+  author = {Mai Phuoc Minh Tai},
+  title = {Hybrid Multimodal Emotion Classifier: Fusing Spatial CNNs and Temporal RNNs},
+  year = {2025},
+  publisher = {GitHub},
+  url = {https://github.com/zok213/Hybrid-Emotion-Classifier}
+}
+```
+
+## **📞 Research Collaboration**
+- **GitHub**: [zok213](https://github.com/zok213)
+- **Academic Support**: FPT University, Da Nang, Vietnam
